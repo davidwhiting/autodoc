@@ -1,0 +1,129 @@
+/* AutoDoc theme template — placeholders (dollar-prefixed) are filled by
+   gui.style.build_qss from the active gui.theme.Theme. Fusion base style. */
+
+QWidget {
+    font-family: "Inter";
+    font-size: 10pt;
+    color: $text;
+}
+QMainWindow, QDialog { background: $canvas; }
+QTabWidget::pane { border: none; background: $canvas; top: -1px; }
+
+QToolBar {
+    spacing: 6px; padding: 8px 10px; border: none;
+    background: $surface; border-bottom: 1px solid $border;
+}
+QToolButton { padding: 6px 10px; border-radius: 6px; color: $text; }
+QToolButton:hover { background: $accent_tint_10; }
+QToolButton:pressed { background: $accent_tint_18; }
+
+QTabBar { background: transparent; }
+QTabBar::tab {
+    padding: 9px 20px; margin-right: 2px; color: $text_muted;
+    border: none; border-bottom: 2px solid transparent;
+}
+QTabBar::tab:hover { color: $text; }
+QTabBar::tab:selected {
+    color: $accent; font-weight: 600; border-bottom: 2px solid $accent;
+}
+
+QPushButton {
+    padding: 7px 14px; border-radius: 7px;
+    border: 1px solid $border; background: $surface; color: $text;
+}
+QPushButton:hover { border-color: $accent; color: $accent; }
+QPushButton:pressed { background: $surface_alt; }
+QPushButton:default {
+    background: $accent; color: $on_accent;
+    border: 1px solid $accent_hover; font-weight: 600;
+}
+QPushButton:default:hover { background: $accent_hover; }
+QPushButton:disabled { color: $text_muted; border-color: $border; background: $surface_alt; }
+
+QPushButton:checkable { padding: 5px 13px; }
+QPushButton:checked {
+    background: $accent; color: $on_accent; border-color: $accent_hover; font-weight: 600;
+}
+
+QGroupBox {
+    background: $surface; border: 1px solid $border; border-radius: 10px;
+    margin-top: 12px; padding: 12px 12px 10px 12px; font-weight: 600;
+}
+QGroupBox::title {
+    subcontrol-origin: margin; subcontrol-position: top left;
+    left: 12px; padding: 0 6px; color: $text_muted;
+}
+
+QListWidget {
+    background: $surface; border: 1px solid $border; border-radius: 10px; padding: 4px;
+}
+QListWidget::item { padding: 5px 8px; border-radius: 6px; }
+QListWidget::item:selected { background: $accent_tint_14; color: $text; }
+
+QTableView {
+    background: $surface; border: 1px solid $border; border-radius: 10px;
+    gridline-color: $border;
+    selection-background-color: $accent_tint_14; selection-color: $text;
+    alternate-background-color: $surface_alt;
+}
+QTableView::item { padding: 3px 4px; }
+QHeaderView { background: transparent; }
+QHeaderView::section {
+    padding: 8px 8px; border: none; border-bottom: 1px solid $border;
+    background: $surface_alt; color: $text_muted; font-size: 9pt; font-weight: 600;
+}
+QTableCornerButton::section { background: $surface_alt; border: none; }
+
+QLineEdit {
+    padding: 6px 9px; min-height: 20px; border: 1px solid $border; border-radius: 7px;
+    background: $surface; selection-background-color: $accent_tint_20;
+}
+QLineEdit:focus { border-color: $accent; }
+QLineEdit:disabled { background: $surface_alt; color: $text_muted; }
+
+QComboBox {
+    padding: 5px 9px; min-height: 20px; border: 1px solid $border;
+    border-radius: 7px; background: $surface;
+}
+QComboBox:hover, QComboBox:focus { border-color: $accent; }
+QComboBox QAbstractItemView {
+    background: $surface; color: $text; border: 1px solid $border;
+    selection-background-color: $accent_tint_14; selection-color: $text;
+}
+
+QRadioButton { spacing: 8px; padding: 4px 0; color: $text; }
+
+QProgressBar {
+    border: none; border-radius: 5px; background: $surface_alt;
+    height: 8px; text-align: center; color: $text;
+}
+QProgressBar::chunk { border-radius: 5px; background: $accent; }
+
+QStatusBar { background: $surface; border-top: 1px solid $border; color: $text_muted; }
+
+QLabel#heading {
+    font-size: 12pt; font-weight: 700; color: $text;
+    padding-top: 8px; padding-bottom: 4px;
+}
+QLabel#muted { color: $text_muted; }
+
+/* Brand logos sit on a white chip so dark-ink art stays legible on any theme. */
+QLabel#brandchip {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+QFrame#dropzone {
+    border: 2px dashed $accent_tint_40; border-radius: 10px; background: $accent_tint_04;
+}
+QFrame#dropzone[active="true"] { border-color: $accent; background: $accent_tint_12; }
+
+QScrollBar:vertical { width: 11px; background: transparent; margin: 2px; }
+QScrollBar::handle:vertical { background: $border; border-radius: 5px; min-height: 24px; }
+QScrollBar::handle:vertical:hover { background: $text_muted; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar:horizontal { height: 11px; background: transparent; margin: 2px; }
+QScrollBar::handle:horizontal { background: $border; border-radius: 5px; min-width: 24px; }
+QScrollBar::handle:horizontal:hover { background: $text_muted; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
